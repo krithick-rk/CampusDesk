@@ -1,0 +1,114 @@
+# CampusDesk - Comprehensive Git Ignore Policy
+# Strictly prevents committal of build artifacts, dependencies, secrets, local databases, and raw logs.
+
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Production and test build outputs
+dist/
+build/
+out/
+.vite/
+.tsbuildinfo
+
+# Environment variables and secrets (NEVER COMMIT)
+.env
+.env.*
+!.env.example
+*.secret*
+*.secrets
+.secrets/
+*.pem
+*.key
+*.crt
+*.cert
+*.pfx
+*.p12
+certs/
+
+# Local databases, temporary database artifacts, and WAL journals
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+*.sqlite*
+data/
+*.bak
+
+# Testing artifacts, coverage, and browser outputs
+coverage/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Temporary reports and unsanitized security scanner output
+tmp/
+.tmp/
+*-tmp/
+*.tmp
+*.tmp.*
+.evidence-tmp/
+reports/tmp/
+reports/*.tmp*
+zap-raw/
+burp-raw/
+nuclei-raw/
+semgrep-raw/
+gitleaks-raw/
+lighthouse-raw/
+bruno-raw/
+*-raw/
+*.sarif
+*.raw.json
+*.raw.xml
+*.raw.html
+*.raw.sarif
+*.sarif.raw.*
+*.zap.session
+*.burp
+
+# Operating system and editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+*.sublime-project
+*.sublime-workspace
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+*.log
+
+# Explicitly allow sanitized assessment evidence (while keeping raw/tmp/secrets excluded)
+!evidence/
+!evidence/**/*.md
+!evidence/**/*.json
+!evidence/**/*.txt
+!evidence/**/*.csv
+!evidence/**/*.log
+!evidence/**/*.sarif
+!evidence/**/*.xml
+!evidence/**/*.html
+!evidence/**/*.png
+!evidence/**/*.svg
+evidence/**/*raw*
+evidence/**/*.tmp*
+evidence/**/*.secret*
+evidence/**/.env*
+evidence/**/*.db*
+evidence/**/*.sqlite*
+evidence/**/*.pem
+evidence/**/*.key
+evidence/**/*.crt
+evidence/**/*.p12
+evidence/**/*.pfx

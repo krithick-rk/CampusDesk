@@ -1,0 +1,46 @@
+{
+  "name": "campusdesk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "CampusDesk: Secure University Student Services and Grievance Management System",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=24.14.1 <25.0.0"
+  },
+  "scripts": {
+    "build": "node -e \"import('node:child_process').then(({execFileSync})=>{const npmCli=process.env.npm_execpath;for(const s of ['build:shared','build:api','build:web']){execFileSync(process.execPath,[npmCli,'run',s],{stdio:'inherit'});}})\"",
+    "build:shared": "npm --workspace=@campusdesk/shared run build",
+    "build:api": "npm --workspace=@campusdesk/api run build",
+    "build:web": "npm --workspace=@campusdesk/web run build",
+    "dev": "node -e \"import('node:child_process').then(({spawn})=>{const npmCli=process.env.npm_execpath;const a=spawn(process.execPath,[npmCli,'run','dev:api'],{stdio:'inherit'});const w=spawn(process.execPath,[npmCli,'run','dev:web'],{stdio:'inherit'});const stop=()=>{a.kill();w.kill();process.exit(0);};process.on('SIGINT',stop);process.on('SIGTERM',stop);a.on('exit',(c)=>{if(c!==0){w.kill();process.exit(c??1);}});w.on('exit',(c)=>{if(c!==0){a.kill();process.exit(c??1);}});})\"",
+    "dev:api": "tsx watch apps/api/src/server.ts",
+    "dev:web": "npm --workspace=@campusdesk/web run dev",
+    "dev:lab": "tsx lab/vulnerable/api/server.ts",
+    "start": "node apps/api/dist/server.js",
+    "start:https": "node -e \"process.env.CAMPUSDESK_TLS='true'; import('./apps/api/dist/server.js');\"",
+    "db:migrate": "tsx database/migrate.ts",
+    "db:seed:secure": "tsx database/seeds/seed-secure.ts",
+    "db:reset:secure": "tsx database/seeds/reset-secure.ts",
+    "db:seed:lab": "tsx lab/vulnerable/seed/seed-lab.ts",
+    "db:reset:lab": "tsx lab/vulnerable/seed/reset-lab.ts",
+    "test": "node --import tsx --test \"tests/unit/**/*.test.ts\" \"tests/api/**/*.test.ts\"",
+    "test:unit": "node --import tsx --test \"tests/unit/**/*.test.ts\"",
+    "test:api": "node --import tsx --test \"tests/api/**/*.test.ts\"",
+    "test:lab": "node --import tsx --test \"lab/tests/**/*.test.ts\"",
+    "test:security": "node --import tsx --test \"tests/security/**/*.test.ts\"",
+    "test:e2e": "npx playwright test --config tests/e2e/playwright.config.ts",
+    "test:bruno": "bru run tests/api/bruno --env local-secure",
+    "typecheck": "node -e \"import('node:child_process').then(({execFileSync})=>{const npmCli=process.env.npm_execpath;execFileSync(process.execPath,[npmCli,'run','build:shared'],{stdio:'inherit'});for(const ws of ['@campusdesk/shared','@campusdesk/api','@campusdesk/web']){execFileSync(process.execPath,[npmCli,'--workspace='+ws,'run','typecheck'],{stdio:'inherit'});}})\""
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "@playwright/test": "^1.52.0",
+    "@types/node": "^24.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.8.0"
+  }
+}

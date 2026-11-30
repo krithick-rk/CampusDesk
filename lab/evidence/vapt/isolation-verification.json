@@ -1,0 +1,16 @@
+{
+  "secureApiNoLabRoutes": {
+    "status": 404,
+    "verified": true
+  },
+  "cookieSeparation": {
+    "labCookieName": "campusdesk_lab_session",
+    "secureCookieName": "campusdesk_session",
+    "verified": true
+  },
+  "databaseSeparation": {
+    "labDatabase": "data/campusdesk-lab.db",
+    "secureDatabase": "data/campusdesk-secure.db",
+    "verified": true
+  }
+}

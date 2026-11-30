@@ -1,0 +1,24 @@
+{
+  "name": "@campusdesk/api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "dev": "tsx watch src/server.ts",
+    "start": "node dist/server.js",
+    "start:https": "node -e \"process.env.CAMPUSDESK_TLS='true'; import('./dist/server.js');\""
+  },
+  "dependencies": {
+    "@campusdesk/shared": "*",
+    "better-sqlite3": "^13.2.0",
+    "express": "^5.1.0",
+    "helmet": "^8.1.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/express": "^5.0.0"
+  }
+}

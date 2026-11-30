@@ -1,0 +1,19 @@
+{
+  "session": {
+    "rotationOldStatus": 401,
+    "idleExpiredStatus": 401
+  },
+  "csrfAndValidation": {
+    "missingCsrf": 403,
+    "badOrigin": 403,
+    "badUuid": 400,
+    "oversized": 413
+  },
+  "headers": {
+    "csp": "default-src 'self';base-uri 'self';font-src 'self';form-action 'self';frame-ancestors 'none';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' 'unsafe-inline';upgrade-insecure-requests;connect-src 'self'",
+    "xcto": "nosniff",
+    "xfo": "DENY",
+    "referrer": "strict-origin-when-cross-origin"
+  },
+  "dangerousHtmlHitsCount": 0
+}

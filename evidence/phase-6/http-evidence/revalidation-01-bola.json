@@ -1,0 +1,23 @@
+{
+  "lab": {
+    "status": 200,
+    "disclosedSubject": "Lab A Workstation Memory Fault"
+  },
+  "secure": {
+    "crossStudentStatus": 404,
+    "crossStudentBody": {
+      "success": false,
+      "error": {
+        "code": "NOT_FOUND",
+        "message": "Complaint not found."
+      },
+      "meta": {
+        "requestId": "2c2d288a-e4b1-4c1a-99c9-85cb08473355",
+        "timestamp": "2026-11-30T15:12:17.928Z"
+      }
+    },
+    "unassignedFacultyStatus": 404,
+    "crossDeptHodStatus": 404,
+    "adminRoutineStatus": 403
+  }
+}

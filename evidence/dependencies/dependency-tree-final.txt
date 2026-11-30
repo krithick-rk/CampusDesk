@@ -1,0 +1,5 @@
+campusdesk@1.0.0 D:\University\8 sem\web application security\CIA\WebApp
++-- @campusdesk/api@1.0.0 -> .\apps\api
+| `-- zod@4.6.7
+`-- @campusdesk/shared@1.0.0 -> .\packages\shared
+  `-- zod@4.6.7 deduped

@@ -1,0 +1,11 @@
+{
+  "blockedWithoutLabModeFlag": true,
+  "blockedInProduction": true,
+  "blockedNonLoopbackHost": true,
+  "secureApiLabRouteStatus": 404,
+  "labImportsInSecureApiCount": 0,
+  "secureDbPath": "data/campusdesk-secure.db",
+  "labDbPath": "data/campusdesk-lab.db",
+  "secureCookie": "campusdesk_session",
+  "labCookie": "campusdesk_lab_session"
+}

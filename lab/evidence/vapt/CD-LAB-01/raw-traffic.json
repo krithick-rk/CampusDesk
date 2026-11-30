@@ -1,0 +1,143 @@
+[
+  {
+    "step": "1. Authenticate Student 2 in Lab",
+    "timestamp": "2026-11-30T14:39:26.410Z",
+    "target": "lab",
+    "method": "POST",
+    "url": "/lab/api/auth/login",
+    "requestHeaders": {
+      "Content-Type": "application/json"
+    },
+    "requestBody": {
+      "email": "student2@campus.edu",
+      "password": "[REDACTED]"
+    },
+    "responseStatus": 200,
+    "responseHeaders": {
+      "access-control-allow-credentials": "true",
+      "access-control-allow-headers": "Content-Type, Authorization, X-Requested-With",
+      "access-control-allow-methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS",
+      "access-control-allow-origin": "http://127.0.0.1:4001",
+      "connection": "keep-alive",
+      "content-length": "259",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Mon, 30 Nov 2026 14:39:26 GMT",
+      "etag": "W/\"103-rVblv8HJUDBFKnOMU/VAWl0+r/0\"",
+      "keep-alive": "timeout=5",
+      "set-cookie": "campusdesk_lab_session=30be2aab8971de326a6b550a0105810026789c33739e2d48db7f5ce1de31bd60[REDACTED]; Path=/; HttpOnly; SameSite=Lax",
+      "x-powered-by": "Express"
+    },
+    "responseBody": {
+      "success": true,
+      "message": "Logged in to CampusDesk Vulnerability Lab.",
+      "user": {
+        "id": "c1f7b0e1-7c9b-4b2a-8801-000000000002",
+        "email": "student2@campus.edu",
+        "displayName": "Student Two (CSE)",
+        "role": "student",
+        "departmentId": "a1b2c3d4-1111-4111-8111-000000000001"
+      }
+    },
+    "observation": "Student 2 successfully authenticated with campusdesk_lab_session cookie issued."
+  },
+  {
+    "step": "2. Student 2 fetches Student 1 complaint (BOLA probe) in Lab",
+    "timestamp": "2026-11-30T14:39:26.414Z",
+    "target": "lab",
+    "method": "GET",
+    "url": "/lab/api/complaints/11111111-1111-4111-8111-000000000001",
+    "requestHeaders": {
+      "Cookie": "campusdesk_lab_session=[REDACTED]"
+    },
+    "responseStatus": 200,
+    "responseHeaders": {
+      "access-control-allow-credentials": "true",
+      "access-control-allow-headers": "Content-Type, Authorization, X-Requested-With",
+      "access-control-allow-methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS",
+      "access-control-allow-origin": "http://127.0.0.1:4001",
+      "connection": "keep-alive",
+      "content-length": "1058",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Mon, 30 Nov 2026 14:39:26 GMT",
+      "etag": "W/\"422-cs7SWoiUk1BARV83ei2OjlE2dx4\"",
+      "keep-alive": "timeout=5",
+      "x-powered-by": "Express"
+    },
+    "responseBody": {
+      "success": true,
+      "vulnerability": "CD-LAB-01: BOLA/IDOR - Complaint returned regardless of ownership or role",
+      "authenticatedUser": {
+        "id": "c1f7b0e1-7c9b-4b2a-8801-000000000002",
+        "email": "student2@campus.edu",
+        "displayName": "Student Two (CSE)",
+        "role": "student",
+        "departmentId": "a1b2c3d4-1111-4111-8111-000000000001"
+      },
+      "complaint": {
+        "id": "11111111-1111-4111-8111-000000000001",
+        "ticket_ref": "LAB-2026-0001",
+        "created_by": "c1f7b0e1-7c9b-4b2a-8801-000000000001",
+        "department_id": "a1b2c3d4-1111-4111-8111-000000000001",
+        "category_id": "b1b2c3d4-2222-4222-8222-000000000002",
+        "assigned_to": null,
+        "subject": "Lab A Workstation Memory Fault",
+        "description": "Workstation A-14 in Linux Laboratory experiences reproducible memory faults during practical tests.",
+        "priority": "high",
+        "status": "submitted",
+        "resolved_at": null,
+        "created_at": "2026-11-30T14:39:26.300Z",
+        "updated_at": "2026-11-30T14:39:26.300Z",
+        "department_name": "Computer Science and Engineering",
+        "department_code": "CSE",
+        "category_name": "IT Support & Labs",
+        "creator_name": "Student One (CSE)",
+        "creator_email": "student1@campus.edu"
+      }
+    },
+    "observation": "VULNERABILITY CONFIRMED: Student 2 obtained full complaint details owned by Student 1 (subject: \"Lab A Workstation Memory Fault\", description: \"Workstation A-14 in Linux Laboratory experiences reproducible memory faults during practical tests.\"). No authorization check against created_by."
+  },
+  {
+    "step": "3. Student 2 fetches Student 1 complaint against Secure API",
+    "timestamp": "2026-11-30T14:39:26.449Z",
+    "target": "secure",
+    "method": "GET",
+    "url": "/api/complaints/11111111-1111-4111-8111-000000000001",
+    "requestHeaders": {
+      "Cookie": "campusdesk_session=[REDACTED]"
+    },
+    "responseStatus": 404,
+    "responseHeaders": {
+      "connection": "keep-alive",
+      "content-length": "178",
+      "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self';form-action 'self';frame-ancestors 'none';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' 'unsafe-inline';upgrade-insecure-requests;connect-src 'self'",
+      "content-type": "application/json; charset=utf-8",
+      "cross-origin-opener-policy": "same-origin",
+      "cross-origin-resource-policy": "same-origin",
+      "date": "Mon, 30 Nov 2026 14:39:26 GMT",
+      "etag": "W/\"b2-s7NFMJpZXObkxdylHJSCsCuK1lo\"",
+      "keep-alive": "timeout=5",
+      "origin-agent-cluster": "?1",
+      "referrer-policy": "strict-origin-when-cross-origin",
+      "vary": "Origin",
+      "x-content-type-options": "nosniff",
+      "x-dns-prefetch-control": "off",
+      "x-download-options": "noopen",
+      "x-frame-options": "DENY",
+      "x-permitted-cross-domain-policies": "none",
+      "x-request-id": "6619363a-0eae-49ea-b3d9-1132ef723ee3",
+      "x-xss-protection": "0"
+    },
+    "responseBody": {
+      "success": false,
+      "error": {
+        "code": "NOT_FOUND",
+        "message": "Complaint not found."
+      },
+      "meta": {
+        "requestId": "6619363a-0eae-49ea-b3d9-1132ef723ee3",
+        "timestamp": "2026-11-30T14:39:26.448Z"
+      }
+    },
+    "observation": "SECURE BEHAVIOR CONFIRMED: Secure API returned 404 NOT_FOUND. Ownership check WHERE created_by = ? enforced at database query level."
+  }
+]

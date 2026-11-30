@@ -1,0 +1,28 @@
+{
+  "lab": {
+    "unknown": "User not found",
+    "wrongPwd": "Wrong password"
+  },
+  "secure": {
+    "unknown": {
+      "code": "INVALID_CREDENTIALS",
+      "message": "Invalid email or password."
+    },
+    "wrongPwd": {
+      "code": "INVALID_CREDENTIALS",
+      "message": "Invalid email or password."
+    },
+    "suspended": {
+      "code": "INVALID_CREDENTIALS",
+      "message": "Invalid email or password."
+    },
+    "burstStatuses": [
+      401,
+      401,
+      401,
+      401,
+      401,
+      429
+    ]
+  }
+}

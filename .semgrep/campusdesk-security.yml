@@ -1,0 +1,106 @@
+rules:
+  - id: campusdesk-no-dangerously-set-inner-html
+    languages:
+      - typescript
+      - javascript
+    severity: ERROR
+    message: >
+      dangerouslySetInnerHTML is strictly prohibited in apps/web/.
+      Use React contextual text rendering only.
+    paths:
+      include:
+        - /apps/web/**
+    pattern-regex: \bdangerouslySetInnerHTML\b
+
+  - id: campusdesk-no-unsafe-dom-and-eval-sinks
+    languages:
+      - typescript
+      - javascript
+    severity: ERROR
+    message: >
+      Unsafe DOM/code-execution sinks (innerHTML, outerHTML, document.write,
+      eval, new Function) are prohibited in apps/ and packages/.
+    paths:
+      include:
+        - /apps/**
+        - /packages/**
+    pattern-either:
+      - pattern: $EL.innerHTML = ...
+      - pattern: $EL.outerHTML = ...
+      - pattern: document.write(...)
+      - pattern: document.writeln(...)
+      - pattern: eval(...)
+      - pattern: new Function(...)
+
+  - id: campusdesk-no-scrypt-sync
+    languages:
+      - typescript
+      - javascript
+    severity: ERROR
+    message: >
+      Synchronous crypto.scryptSync is prohibited because it blocks the event loop.
+      Use asynchronous promisify(crypto.scrypt) with bounded concurrency.
+    paths:
+      include:
+        - /apps/**
+        - /packages/**
+        - /database/**
+    pattern-either:
+      - pattern: $CRYPTO.scryptSync(...)
+      - pattern: scryptSync(...)
+
+  - id: campusdesk-no-sql-template-interpolation
+    mode: taint
+    languages:
+      - typescript
+      - javascript
+    severity: ERROR
+    message: >
+      Dynamic string interpolation or concatenation reaching db.prepare() or db.exec()
+      is prohibited (direct or via intermediate variables). Use parameterized prepared
+      statements with ? placeholders.
+    paths:
+      include:
+        - /apps/**
+        - /packages/**
+        - /database/**
+    pattern-sources:
+      - pattern: "`...${...}...`"
+      - pattern: $A + $B
+    pattern-sinks:
+      - patterns:
+          - pattern: $DB.prepare($SINK)
+          - focus-metavariable: $SINK
+      - patterns:
+          - pattern: $DB.exec($SINK)
+          - focus-metavariable: $SINK
+
+  - id: campusdesk-no-zod-strip
+    languages:
+      - typescript
+      - javascript
+    severity: ERROR
+    message: >
+      Zod .strip() is prohibited. Use .strict() or z.strictObject() so unknown
+      fields are explicitly rejected with 400 VALIDATION_ERROR.
+    paths:
+      include:
+        - /apps/**
+        - /packages/**
+    pattern: $SCHEMA.strip()
+
+  - id: campusdesk-no-implicit-zod-object
+    languages:
+      - typescript
+      - javascript
+    severity: ERROR
+    message: >
+      Bare z.object() strips unknown fields by default in Zod v3. Use z.strictObject()
+      or z.object(...).strict() in packages/shared/src/schemas/ and apps/api/src/.
+    paths:
+      include:
+        - /packages/shared/src/schemas/**
+        - /apps/api/src/**
+    patterns:
+      - pattern: z.object(...)
+      - pattern-not-inside: z.object(...).strict()

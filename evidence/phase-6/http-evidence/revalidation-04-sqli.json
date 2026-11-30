@@ -1,0 +1,11 @@
+{
+  "payload": "NoSuchKeyword12345' OR '1'='1",
+  "lab": {
+    "status": 200,
+    "count": 5
+  },
+  "secure": {
+    "status": 200,
+    "count": 0
+  }
+}

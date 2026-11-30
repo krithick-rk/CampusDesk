@@ -1,0 +1,22 @@
+{
+  "lab": {
+    "status": 200,
+    "dbAfter": {
+      "status": "assigned",
+      "assigned_to": "d1d2d3d4-3333-4333-8333-000000000001"
+    }
+  },
+  "secure": {
+    "studentStatus": 403,
+    "facultyStatus": 403,
+    "dbAfterDenials": {
+      "status": "submitted",
+      "assigned_to": null
+    },
+    "authorizedHodStatus": 200,
+    "dbAfterHod": {
+      "status": "assigned",
+      "assigned_to": "d1d2d3d4-3333-4333-8333-000000000001"
+    }
+  }
+}
